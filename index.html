@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الملخص التنفيذي للمتغيرات المكانية بجنوب سيناء</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+body{margin:0;background:#1d2b33;color:#142f3b;font-family:Cairo,Tahoma,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+main{max-width:123vh;margin:auto;container-type:inline-size}
+.pg{aspect-ratio:16/9;overflow:hidden;background:#f2f4f5;margin-bottom:12px;font-size:1.12cqw;display:flex;flex-direction:column;gap:.8em;padding-bottom:1em;box-sizing:border-box}
+header{background:#0b3a4c;color:#fff;text-align:center;padding:.6em;border-bottom:.3em solid #c89b3c}
+h1{margin:0;font-size:1.8em}h2{font-size:1.25em;margin:0 0 .3em}h3{margin:0;font-size:1.15em}p{margin:.3em 0}
+section,.k{background:#fff;border-radius:.4em;padding:.8em 1em;min-width:0}section{margin:0 1em}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.8em;margin:0 1em}.k{text-align:center}.k b{display:block;font-size:2.6em;line-height:1.3}
+.red{color:#b93a32}.green{color:#14735f}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:.7em}
+.c{border:1px solid #dde3e6;border-top:.35em solid #b93a32;border-radius:.4em;padding:.6em;text-align:center}.c>b{font-size:1.4em}
+.two{display:grid;grid-template-columns:1fr 1fr;flex:1}
+.row{display:grid;grid-template-columns:8em 1fr 7em;gap:.5em;align-items:center;margin:.7em 0}.row i{display:block;height:1.1em}
+.fill{flex:1;display:flex;flex-direction:column;min-height:0}#map{flex:1;direction:ltr}
+#cards{flex:1;display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:1fr 1fr;gap:.8em;min-height:0}
+.d{border:1px solid #dde3e6;border-radius:.6em;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;padding:.4em}
+.ring{width:7.5em;height:7.5em;border-radius:50%;display:grid;place-items:center}
+.ring span{width:5.8em;height:5.8em;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800}
+.st{display:flex;gap:1.2em;text-align:center}.st b{display:block;font-size:1.25em}
+@media print{@page{size:16in 9in;margin:0}main{max-width:none}.pg{margin:0;break-after:page}}
+.pg{font-size:.78cqw;margin:0;gap:.6em;padding-bottom:.6em}
+header{padding:.3em}h2{font-size:1.15em}
+.board{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:.6em;padding:0 .6em}
+.side{display:flex;flex-direction:column;gap:.6em;min-height:0}
+section{margin:0;padding:.5em .7em}.kpis{margin:0;gap:.6em}.k{padding:.3em}.k b{font-size:2em}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.6em}.three p{font-size:.92em}
+.three .cards{display:flex;flex-direction:column;gap:.35em}
+.three .c{display:flex;justify-content:space-between;align-items:center;padding:.15em .5em;border-top:0;border-right:.35em solid #b93a32}
+.three .c h3,.three .c>b{font-size:1em}.three .c p{display:none}
+.row{margin:.15em 0;grid-template-columns:7.5em 1fr 5.5em}.row i{height:.8em}
+#cards{gap:.4em}.d{padding:.2em}.ring{width:4.8em;height:4.8em}.ring span{width:3.7em;height:3.7em;font-size:.95em}
+.st{gap:.7em;font-size:.9em}.st b{font-size:1.15em}
+.pg{aspect-ratio:16/13;font-size:.95cqw}
+.board{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+html,body{overflow:hidden;height:100%}
+main{max-width:none;margin:0;container-type:normal}
+.pg{position:absolute;left:50%;top:50%;width:2310px;height:1300px;aspect-ratio:auto;font-size:16px;transform:translate(-50%,-50%) scale(var(--z,1))}
+@media print{.pg{position:static;transform:none}}
+.board{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+.side{gap:.8em}.row{margin:.3em 0}.three .cards{gap:.6em}.three .c{padding:.35em .5em}
+.ring{width:7em;height:7em}.ring span{width:5.4em;height:5.4em}.st{gap:.6em}.d h3{font-size:1.05em}
+</style></head><body>
+<main><div class="pg"><header><h1>موقف المتغيرات المكانية بمحافظة جنوب سيناء</h1></header><div class="board"><div class="side"><section class="wide"><h2>خلاصة الموقف</h2><p>تم الرد على <b>8,341</b> نقطة من إجمالي <b>8,602</b> بنسبة <b class="green">97%</b>. ويتطلب الموقف تدخلاً في ملفين: <b class="red">2,069 نقطة غير قانونية</b>، و<b class="red">261 نقطة لم يتم الرد عليها</b>.</p></section><div class="kpis wide">
+<div class="k">إجمالي المتغيرات<b>8,602</b>تمت معاينة 99.8% منها</div>
+<div class="k">نسبة الرد<b class="green">97.0%</b>8,341 نقطة</div>
+<div class="k">غير قانوني<b class="red">2,069</b>24.8% من المردود عليها</div>
+<div class="k">لم يتم الرد<b class="red">261</b>247 قيد الإجراء و14 لم تتم معاينتها</div>
+</div><div class="three"><section class="wide"><h2>الأقسام ذات الأولوية</h2><div class="cards"><div class="c"><h3>رأس سدر</h3><b class="red">558 غير قانوني</b><p>أكبر عدد، 27% من مخالفات المحافظة</p></div><div class="c"><h3>نويبع</h3><b class="red">417 غير قانوني</b><p>أعلى نسبة، 48% من المردود عليه</p></div><div class="c"><h3>دهب</h3><b class="red">300 غير قانوني</b><p>41% من المردود عليه</p></div><div class="c"><h3>أول شرم الشيخ</h3><b class="red">87 بدون رد</b><p>أكبر عدد متأخر</p></div><div class="c"><h3>ثان شرم الشيخ</h3><b class="red">78 بدون رد</b><p>أقل نسبة رد، 91%</p></div></div><p>أبو زنيمة وسانت كاترين: اكتمل الرد بنسبة 100%.</p></section><section><h2>أين تتركز المخالفات؟</h2><p>رأس سدر ونويبع ودهب تمثل <b class="red">61.6%</b> من النقاط غير القانونية.</p><div id="bad"></div></section><section><h2>أين يتركز التأخر في الرد؟</h2><p>قسما شرم الشيخ يمثلان <b class="red">63%</b> من النقاط غير المردود عليها (165 من 261).</p><div id="late"></div></section></div><section class="fill"><h2>الأقسام مرتبة من الأعلى في نسبة الرد</h2><div id="cards"></div></section></div><section class="fill"><h2>خريطة المخالفات</h2><p>حجم الدائرة حسب عدد غير القانوني، ولونها حسب نسبته من المردود: أحمر 30% فأكثر، برتقالي من 15% إلى أقل من 30%، أخضر أقل من 15%.</p><div id="map"></div></section></div></div></main>
+<script>
+// الاسم، إجمالي، تم الرد، لم يتم الرد، قانوني، غير قانوني، مؤقت، أخرى، خط العرض، خط الطول
+const D=[
+["رأس سدر",1790,1775,15,814,558,144,259,29.591,32.713],
+["أول شرم الشيخ",1165,1078,87,934,113,21,10,27.860,34.290],
+["الطور",1137,1118,19,971,84,31,32,28.241,33.622],
+["نويبع",888,864,24,223,417,61,163,29.030,34.660],
+["ثان شرم الشيخ",848,770,78,730,37,1,2,27.975,34.390],
+["دهب",768,739,29,362,300,32,45,28.509,34.513],
+["أبو رديس",649,646,3,283,189,38,136,28.894,33.185],
+["أبو زنيمة",615,615,0,216,161,18,220,29.042,33.107],
+["سانت كاترين",607,607,0,308,173,47,79,28.556,33.976],
+["طابا",135,129,6,44,37,1,47,29.490,34.890]];
+const col=p=>p>=.3?"#b93a32":p>=.15?"#d98b1f":"#14735f";
+function bars(id,k,label,color){const max=Math.max(...D.map(d=>d[k]));
+document.getElementById(id).innerHTML=[...D].sort((a,b)=>b[k]-a[k]).filter(d=>d[k]).map(d=>`<div class="row"><span>${d[0]}</span><div><i style="width:${d[k]/max*100}%;background:${color(d)}"></i></div><span>${d[k]} ${label(d)}</span></div>`).join("")}
+bars("bad",5,d=>"("+(d[5]/d[2]*100).toFixed(0)+"%)",d=>col(d[5]/d[2]));
+bars("late",3,d=>"",d=>d[3]>50?"#b93a32":"#8a9aa3");
+const map=L.map("map",{scrollWheelZoom:false});
+const esri=s=>L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/"+s+"/MapServer/tile/{z}/{y}/{x}",{attribution:"Tiles © Esri"});
+const st=esri("World_Street_Map").addTo(map);
+L.control.layers({"شوارع":st,"صور فضائية":esri("World_Imagery")}).addTo(map);
+map.fitBounds(D.map(d=>[d[8],d[9]]),{padding:[35,35]});
+D.forEach(d=>L.circleMarker([d[8],d[9]],{radius:6+Math.sqrt(d[5])/1.6,color:"#fff",weight:2,fillColor:col(d[5]/d[2]),fillOpacity:.85})
+.bindTooltip(d[0]+": "+d[5],{permanent:true,direction:"bottom"}).addTo(map));
+document.getElementById("cards").innerHTML=[...D].sort((a,b)=>b[2]/b[1]-a[2]/a[1]||b[1]-a[1]).map((d,i)=>{const r=d[2]/d[1]*100,c=r>=98?"#14735f":r>=95?"#d98b1f":"#b93a32";return `<div class="d"><h3>${i+1}. ${d[0]}</h3><div class="ring" style="background:conic-gradient(${c} ${r}%,#e3e9eb 0)"><span style="color:${c}">${r.toFixed(1)}%</span></div><div class="st"><div>الإجمالي<b>${d[1]}</b></div><div>بدون رد<b>${d[3]}</b></div><div>غير قانوني<b class="red">${d[5]}</b></div></div></div>`}).join("");
+</script><script>
+const fit=()=>document.documentElement.style.setProperty("--z",Math.min(innerWidth/2310,innerHeight/1300));
+addEventListener("resize",fit);fit();
+</script></body></html>
